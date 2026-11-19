@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-bg-ivory: #FFF9EF;
+    --color-gold: #C5A253;
+    --color-gold-antique: #A77B35;
+    --color-maroon: #781F32;
+    --color-cream: #F5EBD9;
+    --color-text: #46352C;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #FFF9EF;
+    color: #46352C;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #FFF9EF;
+    background-image: 
+      radial-gradient(#C5A253 0.6px, transparent 0.6px), 
+      radial-gradient(#781F32 0.4px, #FFF9EF 0.4px);
+    background-size: 32px 32px;
+    background-position: 0 0, 16px 16px;
+    overflow-x: clip;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #F5EBD9;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #C5A253;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #A77B35;
+  }
+}
+
+@layer utilities {
+  .text-gold-gradient {
+    background: linear-gradient(135deg, #A77B35 0%, #C5A253 35%, #F3E5AB 50%, #C5A253 65%, #8C6424 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .text-maroon-gradient {
+    background: linear-gradient(135deg, #5B1323 0%, #781F32 50%, #9E2A43 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .bg-gold-metallic {
+    background: linear-gradient(135deg, #D4AF37 0%, #F3E5AB 25%, #C5A253 50%, #A77B35 75%, #D4AF37 100%);
+  }
+
+  .bg-card-paper {
+    background-color: #FDFAF4;
+    background-image: radial-gradient(rgba(197, 162, 83, 0.08) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .border-gold-ornate {
+    border-color: #C5A253;
+    box-shadow: 0 0 0 1px #F3E5AB, 0 0 0 3px #A77B35;
+  }
+
+  /* Touch action none for scratch canvas so touch scrolling is prevented */
+  .scratch-touch-none {
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  /* 3D transforms for envelope opening */
+  .perspective-1200 {
+    perspective: 1200px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+
+  /* Hide scrollbars for clean swipe card carousels */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Falling and swaying flower petals animation */
+@keyframes petalFall {
+  0% {
+    transform: translateY(-40px) rotate(0deg);
+  }
+  100% {
+    transform: translateY(105vh) rotate(360deg);
+  }
+}
+
+@keyframes petalSway {
+  0% {
+    transform: translateX(-24px) rotateX(0deg) rotateZ(-15deg);
+  }
+  100% {
+    transform: translateX(24px) rotateX(180deg) rotateZ(15deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
