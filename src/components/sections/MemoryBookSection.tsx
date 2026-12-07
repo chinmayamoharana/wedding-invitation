@@ -28,7 +28,7 @@ const SEEDED_MEMORIES: AlbumMemory[] = [
     image:
       'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80',
     caption: 'A day full of laughter and sacred promises.',
-    author: 'The Sharma Family',
+    author: 'The Prusty Family',
     rotation: 2.2,
   },
   {
@@ -44,7 +44,7 @@ const SEEDED_MEMORIES: AlbumMemory[] = [
     image:
       'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80',
     caption: 'Together is our favorite place to be.',
-    author: 'The Singhania Family',
+    author: 'The Sahoo Family',
     rotation: 1.8,
   },
 ];

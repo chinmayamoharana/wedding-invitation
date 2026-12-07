@@ -1,13 +1,14 @@
 import { BlessingMessage } from '../types/wedding';
 
-const STORAGE_KEY = 'royal_wedding_blessings_v1';
+const STORAGE_KEY = 'pradyumna_subhashree_blessings_v2';
+const LEGACY_STORAGE_KEY = 'royal_wedding_blessings_v1';
 
 const INITIAL_BLESSINGS: BlessingMessage[] = [
   {
     id: 'blessing-1',
-    guestName: 'Kavita & Sanjay Singhania',
+    guestName: 'Kavita & Sanjay Sahoo',
     relationship: "Groom's Uncle & Aunt",
-    message: 'Wishing dear Aarav and Ananya a lifetime of immense happiness, unconditional love, and prosperous togetherness. May Mahadev and Maa Parvati shower their divine grace upon you both!',
+    message: 'Wishing dear Pradyumna and Subhashree a lifetime of immense happiness, unconditional love, and prosperous togetherness. May Mahadev and Maa Parvati shower their divine grace upon you both!',
     attendance: 'attending',
     guestCount: 2,
     createdAt: '2026-11-10T14:30:00.000Z',
@@ -15,9 +16,9 @@ const INITIAL_BLESSINGS: BlessingMessage[] = [
   },
   {
     id: 'blessing-2',
-    guestName: 'Dr. Harshvardhan & Meera Sharma',
+    guestName: 'Dr. Harshvardhan & Meera Prusty',
     relationship: "Bride's Family Friends",
-    message: 'We have watched Ananya grow into such a graceful soul. Seeing you and Aarav together brings pure joy to our hearts. Looking forward to celebrating this magical wedding in Udaipur!',
+    message: 'We have watched Subhashree grow into such a graceful soul. Seeing you and Pradyumna together brings pure joy to our hearts. Looking forward to celebrating this magical wedding at Radha Shanti Palace!',
     attendance: 'attending',
     guestCount: 2,
     createdAt: '2026-11-12T09:15:00.000Z',
@@ -27,16 +28,27 @@ const INITIAL_BLESSINGS: BlessingMessage[] = [
     id: 'blessing-3',
     guestName: 'Rohan Mehta & Sanya Kapoor',
     relationship: 'College Best Friends',
-    message: 'From college library discussions to dancing at your wedding sangeet! Aarav and Ananya, you guys are made for each other. Cannot wait to rock the dance floor in Udaipur! 🥂✨',
+    message: 'From college library discussions to dancing at your wedding sangeet! Pradyumna and Subhashree, you guys are made for each other. Cannot wait to celebrate at Radha Shanti Palace & Monarch Signature! 🥂✨',
     attendance: 'attending',
     guestCount: 2,
     createdAt: '2026-11-15T18:45:00.000Z',
+    isPublic: true,
+  },
+  {
+    id: 'blessing-4',
+    guestName: 'Rahul & Family',
+    relationship: 'Family Friends',
+    message: 'Warmest congratulations to Subhashree & Pradyumna and both the Prusty & Sahoo families! Looking forward to joining the wedding at Radha Shanti Palace and the reception at Monarch Signature.',
+    attendance: 'attending',
+    guestCount: 4,
+    createdAt: '2026-12-01T10:30:00.000Z',
     isPublic: true,
   },
 ];
 
 export const getStoredBlessings = (): BlessingMessage[] => {
   try {
+    localStorage.removeItem(LEGACY_STORAGE_KEY);
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) {
       // Seed with curated initial blessings on first load

@@ -167,7 +167,7 @@ export const BlessingFormSection: React.FC = () => {
                   <input
                     id="guestName"
                     type="text"
-                    placeholder="e.g. Rahul &amp; Priya Sharma"
+                    placeholder="e.g. Rahul &amp; Priya Sahoo"
                     {...register('guestName')}
                     className={`w-full px-3.5 xs:px-4 py-2.5 xs:py-3 rounded-xl bg-ivory-100 border text-royalText text-sm placeholder-royalText-muted/50 focus:outline-none focus:ring-2 focus:ring-gold transition-all ${
                       errors.guestName ? 'border-red-500' : 'border-gold-antique/50'
@@ -200,7 +200,7 @@ export const BlessingFormSection: React.FC = () => {
                 {/* Attendance RSVP Option */}
                 <div>
                   <label className="block font-royal text-[11px] xs:text-xs uppercase tracking-wider text-maroon-dark font-bold mb-1.5">
-                    Will you be joining us in Udaipur?
+                    Will you be joining us in Cuttack?
                   </label>
                   <div className="grid grid-cols-1 xs:grid-cols-3 gap-2 sm:gap-3">
                     <label className="flex items-center justify-center p-2 xs:p-2.5 rounded-xl border border-gold-antique/50 bg-ivory-100 cursor-pointer hover:bg-gold-light/20 transition-colors text-xs font-medium text-royalText has-[:checked]:border-maroon has-[:checked]:bg-maroon has-[:checked]:text-gold-light">

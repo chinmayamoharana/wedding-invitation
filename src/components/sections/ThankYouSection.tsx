@@ -64,7 +64,7 @@ export const ThankYouSection: React.FC = () => {
               {weddingConfig.brideName} &amp; {weddingConfig.groomName}
             </span>
             <span className="font-royal text-[10px] xs:text-xs uppercase tracking-widest text-gold-deep font-bold mt-2 px-2">
-              With the blessings of the Sharma &amp; Singhania Families
+              With the blessings of the Prusty &amp; Sahoo Families
             </span>
           </div>
 

@@ -24,9 +24,9 @@ export const VenueSection: React.FC = () => {
 
   const PALACE_LANDMARKS = [
     { id: 'gate', label: 'Royal Gate', sublabel: 'Baraat Welcome • 5:00 PM', top: '80%', left: '30%' },
-    { id: 'gardens', label: 'Sunflowers Courtyard', sublabel: 'Haldi & Mehendi', top: '57%', left: '34%' },
-    { id: 'mandap', label: 'Royal Mandap', sublabel: 'Sacred Pheras • 7:15 PM', top: '40%', left: '66%' },
-    { id: 'ballroom', label: 'Mewar Ballroom', sublabel: 'Royal Reception', top: '18%', left: '48%' },
+    { id: 'gardens', label: 'Palace Courtyard', sublabel: 'Haldi & Mehendi • 19 Jan', top: '57%', left: '34%' },
+    { id: 'mandap', label: 'Radha Shanti Mandap', sublabel: 'Marriage • 20 Jan', top: '40%', left: '66%' },
+    { id: 'ballroom', label: 'Monarch Signature', sublabel: 'Reception • 29 Jan', top: '18%', left: '48%' },
   ];
 
   const totalCards = 3;
@@ -306,7 +306,7 @@ export const VenueSection: React.FC = () => {
                   <div className="bg-ivory-200/90 px-2.5 py-0.5 rounded-full border border-gold/50 flex items-center space-x-1.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-green-600 animate-ping" />
                     <span className="font-royal text-[9px] xs:text-[10px] text-maroon-dark font-bold">
-                      Lake Pichola, Udaipur
+                      Cuttack, Odisha
                     </span>
                   </div>
                 </div>
@@ -384,7 +384,7 @@ export const VenueSection: React.FC = () => {
                   <div className="mt-3 p-3.5 rounded-xl bg-ivory-200/70 border border-gold/40 text-xs text-royalText leading-relaxed">
                     <div className="flex items-center space-x-1.5 font-sans font-bold text-maroon-DEFAULT mb-1">
                       <Car className="w-4 h-4 text-gold-deep" />
-                      <span className="text-xs sm:text-sm">Valet &amp; Lake Pichola Boat Transfer</span>
+                      <span className="text-xs sm:text-sm">Complimentary Valet Parking</span>
                     </div>
                     <p className="font-serif text-xs xs:text-sm">{venue.parkingNote}</p>
                   </div>
@@ -399,7 +399,7 @@ export const VenueSection: React.FC = () => {
                   className="w-full inline-flex items-center justify-center space-x-1.5 py-2.5 px-3 rounded-xl bg-gradient-to-r from-gold-antique via-gold to-gold-deep text-maroon-dark font-royal font-bold text-xs xs:text-sm shadow-md hover:brightness-105 active:scale-98 transition-all border border-gold-light"
                 >
                   <Navigation className="w-3.5 h-3.5 xs:w-4 xs:h-4" />
-                  <span>Navigate to The Oberoi Udaivilas</span>
+                  <span>Navigate to Radha Shanti Palace</span>
                 </a>
 
                 <button

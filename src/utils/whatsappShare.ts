@@ -4,7 +4,7 @@ export const getInvitationUrl = (): string => {
   if (typeof window !== 'undefined') {
     return window.location.href;
   }
-  return 'https://aarav-ananya-wedding.com';
+  return 'https://pradyumna-subhashree-wedding.com';
 };
 
 export const generateWhatsAppShareUrl = (): string => {
