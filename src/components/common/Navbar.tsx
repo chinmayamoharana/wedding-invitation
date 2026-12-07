@@ -12,8 +12,8 @@ const NAV_ITEMS = [
   { id: 'ceremony', label: 'Ceremonies' },
   { id: 'venue', label: 'Venue' },
   { id: 'countdown', label: 'Muhurat' },
-  { id: 'blessings', label: 'Send Wishes' },
-  { id: 'wishes-wall', label: 'Blessings Wall' },
+  { id: 'blessings', label: 'Wishes' },
+  { id: 'memory-book', label: 'Memories' },
 ];
 
 export const Navbar: React.FC = () => {
@@ -93,14 +93,14 @@ export const Navbar: React.FC = () => {
           </button>
 
           {/* Desktop Floating Pill Menu */}
-          <nav className="hidden lg:flex items-center space-x-1 bg-ivory-100/90 backdrop-blur-md px-4 py-1.5 rounded-full border border-gold-antique/40 shadow-royal">
+          <nav className="hidden lg:flex items-center space-x-1 bg-ivory-100/90 backdrop-blur-md px-3 py-1.5 rounded-full border border-gold-antique/40 shadow-royal">
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.id;
               return (
                 <button
                   key={item.id}
                   onClick={() => scrollToSection(item.id)}
-                  className={`px-3 py-1 rounded-full text-xs font-royal transition-all duration-200 tracking-wider font-semibold ${
+                  className={`whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-royal transition-all duration-200 tracking-wider font-semibold ${
                     isActive
                       ? 'bg-maroon text-gold-light shadow-xs'
                       : 'text-royalText hover:text-maroon hover:bg-gold-light/20'

@@ -20,6 +20,8 @@
   }
 
   body {
+    position: relative;
+    width: 100%;
     background-color: #FFF9EF;
     background-image: 
       radial-gradient(#C5A253 0.6px, transparent 0.6px), 
@@ -123,7 +125,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *:not(.floral-particle) {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

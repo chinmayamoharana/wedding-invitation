@@ -19,7 +19,15 @@ import { CardCornerOrnaments } from '../decorative/CornerOrnaments';
 export const VenueSection: React.FC = () => {
   const { venue } = weddingConfig;
   const [activeCard, setActiveCard] = useState(0);
+  const [activeLandmark, setActiveLandmark] = useState('mandap');
   const scrollRef = useRef<HTMLDivElement>(null);
+
+  const PALACE_LANDMARKS = [
+    { id: 'gate', label: 'Royal Gate', sublabel: 'Baraat Welcome • 5:00 PM', top: '80%', left: '30%' },
+    { id: 'gardens', label: 'Sunflowers Courtyard', sublabel: 'Haldi & Mehendi', top: '57%', left: '34%' },
+    { id: 'mandap', label: 'Royal Mandap', sublabel: 'Sacred Pheras • 7:15 PM', top: '40%', left: '66%' },
+    { id: 'ballroom', label: 'Mewar Ballroom', sublabel: 'Royal Reception', top: '18%', left: '48%' },
+  ];
 
   const totalCards = 3;
 
@@ -84,6 +92,88 @@ export const VenueSection: React.FC = () => {
             {venue.tagline || 'Where royal history, serene waters, and sacred vows meet.'}
           </p>
         </div>
+
+        {/* ILLUSTRATED ROYAL PALACE VENUE MAP */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+          className="mb-10 bg-card-paper rounded-3xl p-4 sm:p-6 border-2 border-gold-antique shadow-royal-lg relative"
+        >
+          <CardCornerOrnaments />
+
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div className="flex items-center gap-2 text-maroon-dark">
+              <Compass className="w-5 h-5 text-gold-deep" />
+              <span className="font-royal text-xs sm:text-sm uppercase tracking-[0.18em] font-bold">
+                Illustrated Palace Map — {venue.name}
+              </span>
+            </div>
+
+            <a
+              href={venue.googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-maroon hover:bg-maroon-dark text-ivory font-royal text-[11px] uppercase tracking-[0.15em] shadow-sm transition-colors"
+            >
+              <Navigation className="w-3.5 h-3.5 text-gold-light" />
+              <span>Google Maps Navigation</span>
+              <ExternalLink className="w-3 h-3 opacity-80" />
+            </a>
+          </div>
+
+          <div className="relative rounded-2xl overflow-hidden border-2 border-gold/70 bg-ivory-200">
+            <img
+              src="/images/venue-map.jpg"
+              alt={`Illustrated wedding venue map for ${venue.name}`}
+              className="w-full h-[260px] sm:h-[400px] object-cover"
+              loading="lazy"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-maroon-deep/25 via-transparent to-transparent pointer-events-none" />
+
+            {PALACE_LANDMARKS.map((landmark) => {
+              const isActive = activeLandmark === landmark.id;
+              return (
+                <button
+                  key={landmark.id}
+                  type="button"
+                  onClick={() => setActiveLandmark(landmark.id)}
+                  style={{ top: landmark.top, left: landmark.left }}
+                  className="absolute -translate-x-1/2 -translate-y-1/2 z-10 text-left"
+                >
+                  <span
+                    className={`inline-flex items-center gap-1 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full border shadow-md text-[9px] sm:text-xs font-royal font-semibold transition-all ${
+                      isActive
+                        ? 'bg-maroon text-gold-light border-gold scale-105'
+                        : 'bg-ivory/95 text-maroon-dark border-gold/80 hover:bg-ivory-200'
+                    }`}
+                  >
+                    <MapPin className="w-2.5 h-2.5 sm:w-3 sm:h-3 shrink-0" />
+                    <span className="whitespace-nowrap">{landmark.label}</span>
+                  </span>
+                </button>
+              );
+            })}
+
+            {/* Active Landmark Caption Pill at Bottom */}
+            {(() => {
+              const current = PALACE_LANDMARKS.find((l) => l.id === activeLandmark);
+              if (!current) return null;
+              return (
+                <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 z-10 px-3.5 py-1 rounded-full bg-ivory/95 backdrop-blur-sm border border-gold shadow-md text-center whitespace-nowrap">
+                  <span className="font-royal text-[10px] sm:text-xs font-semibold text-maroon-dark">
+                    {current.label}
+                  </span>
+                  <span className="mx-1.5 text-gold">•</span>
+                  <span className="font-serif italic text-[11px] sm:text-xs text-royalText">
+                    {current.sublabel}
+                  </span>
+                </div>
+              );
+            })()}
+          </div>
+        </motion.div>
 
         {/* ========================================================================= */}
         {/* MOBILE & TABLET: Interactive Swipe Cards (Right-to-Left Swipe) (< lg)      */}

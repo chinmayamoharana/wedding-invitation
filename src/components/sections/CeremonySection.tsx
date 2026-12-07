@@ -179,7 +179,9 @@ export const CeremonySection: React.FC = () => {
                     whileInView={{ opacity: 1, x: 0, y: 0 }}
                     viewport={{ once: true, margin: '-60px' }}
                     transition={{ duration: 0.7, delay: index * 0.15 }}
-                    className="w-full md:w-[calc(50%-2rem)] pl-10 xs:pl-14 md:pl-0"
+                    className={`w-full md:w-1/2 pl-10 xs:pl-14 md:pl-0 ${
+                      isEven ? 'md:pr-10' : 'md:pl-10'
+                    }`}
                   >
                     <div className="relative bg-card-paper rounded-2xl p-4 xs:p-5 sm:p-7 shadow-royal border border-gold-antique/50 hover:shadow-royal-lg hover:border-gold transition-all duration-300 group">
                       <CardCornerOrnaments />
