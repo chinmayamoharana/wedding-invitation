@@ -93,7 +93,7 @@ export const Navbar: React.FC = () => {
           </button>
 
           {/* Desktop Floating Pill Menu */}
-          <nav className="hidden lg:flex items-center space-x-1 bg-ivory-100/90 backdrop-blur-md px-3 py-1.5 rounded-full border border-gold-antique/40 shadow-royal">
+          <nav className="hidden lg:flex items-center space-x-1 bg-ivory-100/95 md:backdrop-blur-md px-3 py-1.5 rounded-full border border-gold-antique/40 shadow-royal">
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.id;
               return (
@@ -127,7 +127,7 @@ export const Navbar: React.FC = () => {
             {/* Mobile Hamburger Button */}
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="lg:hidden p-1.5 xs:p-2 rounded-full bg-ivory-100/90 backdrop-blur-md border border-gold-antique/50 text-maroon shadow-royal hover:bg-gold-light/30 transition-all active:scale-95"
+              className="lg:hidden p-1.5 xs:p-2 rounded-full bg-ivory-100/95 border border-gold-antique/50 text-maroon shadow-royal hover:bg-gold-light/30 transition-all active:scale-95"
               aria-label="Toggle navigation menu"
             >
               {isOpen ? <X className="w-4 h-4 xs:w-5 xs:h-5" /> : <Menu className="w-4 h-4 xs:w-5 xs:h-5" />}
@@ -144,7 +144,7 @@ export const Navbar: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-x-3 top-16 z-40 lg:hidden max-w-sm mx-auto bg-card-paper/95 backdrop-blur-lg border-2 border-gold-antique rounded-2xl shadow-royal-lg p-3 xs:p-4 max-h-[75vh] overflow-y-auto"
+            className="fixed inset-x-3 top-16 z-40 lg:hidden max-w-sm mx-auto bg-card-paper/98 border-2 border-gold-antique rounded-2xl shadow-royal-lg p-3 xs:p-4 max-h-[75vh] overflow-y-auto"
           >
             <div className="flex flex-col space-y-1.5">
               <div className="text-center pb-2 border-b border-gold/30">

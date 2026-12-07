@@ -13,7 +13,6 @@
   }
 
   html {
-    scroll-behavior: smooth;
     background-color: #FFF9EF;
     color: #46352C;
     overflow-x: clip;

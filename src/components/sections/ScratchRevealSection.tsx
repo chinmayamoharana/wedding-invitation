@@ -15,7 +15,9 @@ export const ScratchRevealSection: React.FC = () => {
   });
 
   useEffect(() => {
+    let rafId: number | null = null;
     const updateProgress = () => {
+      rafId = null;
       const el = sectionRef.current;
       if (!el) return;
       const rect = el.getBoundingClientRect();
@@ -25,12 +27,19 @@ export const ScratchRevealSection: React.FC = () => {
       scrollProgress.set(clamped);
     };
 
+    const onScroll = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(updateProgress);
+      }
+    };
+
     updateProgress();
-    window.addEventListener('scroll', updateProgress, { passive: true });
-    window.addEventListener('resize', updateProgress, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
     return () => {
-      window.removeEventListener('scroll', updateProgress);
-      window.removeEventListener('resize', updateProgress);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
     };
   }, [scrollProgress]);
 
@@ -38,7 +47,7 @@ export const ScratchRevealSection: React.FC = () => {
     <section
       id="scratch"
       ref={sectionRef}
-      className="relative h-[240vh] bg-gradient-to-b from-ivory-200 via-ivory to-ivory-100"
+      className="relative h-[165vh] bg-gradient-to-b from-ivory-200 via-ivory to-ivory-100"
     >
       {/* Sticky Stage pinned to viewport height so scroll fits cleanly */}
       <div className="sticky top-0 h-screen w-full py-6 sm:py-10 px-3 xs:px-4 sm:px-6 flex flex-col items-center justify-center overflow-hidden">

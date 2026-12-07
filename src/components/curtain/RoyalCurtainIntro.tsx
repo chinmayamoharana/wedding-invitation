@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { ChevronDown, Sparkles } from 'lucide-react';
 import { CurtainPanel } from './CurtainPanel';
 import { WelcomeSection } from '../sections/WelcomeSection';
@@ -8,23 +8,13 @@ import { weddingConfig } from '../../config/weddingConfig';
 export const RoyalCurtainIntro: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Master scroll progress for the 280vh pinned curtain track
+  // Master scroll progress for the snappy 175vh pinned curtain track (1:1 instant response)
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start start', 'end end'],
   });
 
-  // =========================================================================
-  // ULTRA-SMOOTH SCROLL PHYSICS
-  // Tuned spring smoothing with low mass (0.18) & high stiffness (140)
-  // Eliminates wheel-click jitter and steps while tracking input with zero lag
-  // =========================================================================
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 140,
-    damping: 24,
-    mass: 0.18,
-    restDelta: 0.0001,
-  });
+  const smoothProgress = scrollYProgress;
 
   // =========================================================================
   // 1. REFINED CINEMATIC SCROLL TIMELINE (0% to 100%)
@@ -61,32 +51,6 @@ export const RoyalCurtainIntro: React.FC = () => {
     smoothProgress,
     [0, 0.15, 0.35, 0.65, 0.85, 1.0],
     [1.0, 1.0, 0.98, 0.95, 0.93, 0.93]
-  );
-
-  // Small coordinated rotational inertia as heavy bottom hem trails the pull
-  const leftCurtainRotateZ = useTransform(
-    smoothProgress,
-    [0, 0.15, 0.35, 0.65, 0.85, 1.0],
-    [0, 0, 0.8, 0.5, 0, 0]
-  );
-
-  const rightCurtainRotateZ = useTransform(
-    smoothProgress,
-    [0, 0.15, 0.35, 0.65, 0.85, 1.0],
-    [0, 0, -0.8, -0.5, 0, 0]
-  );
-
-  // Subtle 3D perspective depth during fabric gathering
-  const leftCurtainRotateY = useTransform(
-    smoothProgress,
-    [0, 0.15, 0.35, 0.65, 0.85, 1.0],
-    [0, 0, -2.2, -1.2, 0, 0]
-  );
-
-  const rightCurtainRotateY = useTransform(
-    smoothProgress,
-    [0, 0.15, 0.35, 0.65, 0.85, 1.0],
-    [0, 0, 2.2, 1.2, 0, 0]
   );
 
   // Top valance / pelmet arch lifts smoothly at 65%–85% to clear the welcome screen
@@ -127,10 +91,10 @@ export const RoyalCurtainIntro: React.FC = () => {
     v >= 0.75 ? 'none' : 'auto'
   );
 
-  // Skip intro smoothly scrolls to the end of the curtain track (1.8 * innerHeight)
+  // Skip intro smoothly scrolls to the end of the curtain track
   const handleSkipIntro = () => {
     window.scrollTo({
-      top: window.innerHeight * 1.8,
+      top: window.innerHeight * 0.9,
       behavior: 'smooth',
     });
   };
@@ -138,7 +102,7 @@ export const RoyalCurtainIntro: React.FC = () => {
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-[280vh] bg-ivory"
+      className="relative w-full h-[175vh] bg-ivory"
       id="curtain-experience"
     >
       {/* =====================================================================
@@ -177,8 +141,6 @@ export const RoyalCurtainIntro: React.FC = () => {
             side="left"
             progressX={leftCurtainX}
             scaleX={leftCurtainScaleX}
-            rotateZ={leftCurtainRotateZ}
-            rotateY={leftCurtainRotateY}
           />
 
           {/* Right Curtain (0% -> +105%) */}
@@ -186,8 +148,6 @@ export const RoyalCurtainIntro: React.FC = () => {
             side="right"
             progressX={rightCurtainX}
             scaleX={rightCurtainScaleX}
-            rotateZ={rightCurtainRotateZ}
-            rotateY={rightCurtainRotateY}
           />
 
           {/* ---------------------------------------------------------------

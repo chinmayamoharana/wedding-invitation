@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { Navbar } from './components/common/Navbar';
 import { ScrollProgress } from './components/common/ScrollProgress';
 import { MusicPlayer } from './components/common/MusicPlayer';
@@ -8,20 +8,57 @@ import { FloatingFloralPetals } from './components/decorative/FloatingFloralPeta
 
 import { RoyalCurtainIntro } from './components/curtain/RoyalCurtainIntro';
 import { InvitationSection } from './components/sections/InvitationSection';
-import { CoupleIllustrationSection } from './components/sections/CoupleIllustrationSection';
-import { ScratchRevealSection } from './components/sections/ScratchRevealSection';
-import { CeremonySection } from './components/sections/CeremonySection';
-import { VenueSection } from './components/sections/VenueSection';
-import { CountdownSection } from './components/sections/CountdownSection';
-import { BlessingFormSection } from './components/sections/BlessingFormSection';
-import { BlessingsWall } from './components/sections/BlessingsWall';
-import { MemoryBookSection } from './components/sections/MemoryBookSection';
-import { ThankYouSection } from './components/sections/ThankYouSection';
+
+const CoupleIllustrationSection = lazy(() =>
+  import('./components/sections/CoupleIllustrationSection').then((m) => ({
+    default: m.CoupleIllustrationSection,
+  }))
+);
+const ScratchRevealSection = lazy(() =>
+  import('./components/sections/ScratchRevealSection').then((m) => ({
+    default: m.ScratchRevealSection,
+  }))
+);
+const CeremonySection = lazy(() =>
+  import('./components/sections/CeremonySection').then((m) => ({
+    default: m.CeremonySection,
+  }))
+);
+const VenueSection = lazy(() =>
+  import('./components/sections/VenueSection').then((m) => ({
+    default: m.VenueSection,
+  }))
+);
+const CountdownSection = lazy(() =>
+  import('./components/sections/CountdownSection').then((m) => ({
+    default: m.CountdownSection,
+  }))
+);
+const BlessingFormSection = lazy(() =>
+  import('./components/sections/BlessingFormSection').then((m) => ({
+    default: m.BlessingFormSection,
+  }))
+);
+const BlessingsWall = lazy(() =>
+  import('./components/sections/BlessingsWall').then((m) => ({
+    default: m.BlessingsWall,
+  }))
+);
+const MemoryBookSection = lazy(() =>
+  import('./components/sections/MemoryBookSection').then((m) => ({
+    default: m.MemoryBookSection,
+  }))
+);
+const ThankYouSection = lazy(() =>
+  import('./components/sections/ThankYouSection').then((m) => ({
+    default: m.ThankYouSection,
+  }))
+);
 
 export const App: React.FC = () => {
   return (
     <div className="relative min-h-screen bg-ivory text-royalText font-serif antialiased selection:bg-gold-light selection:text-maroon-dark">
-      {/* Falling Rose & Marigold Petals across entire website */}
+      {/* Falling Rose, Jasmine & Golden Dust Petals */}
       <FloatingFloralPetals />
 
       {/* Top Floating Progress Bar */}
@@ -44,32 +81,34 @@ export const App: React.FC = () => {
         {/* SECTION 2: Wedding Invitation Message */}
         <InvitationSection />
 
-        {/* Couple Illustrated Portrait */}
-        <CoupleIllustrationSection />
+        <Suspense fallback={<div className="py-12 bg-ivory" aria-hidden="true" />}>
+          {/* Couple Illustrated Portrait */}
+          <CoupleIllustrationSection />
 
-        {/* SECTION 3: Interactive Scroll-Reveal Wedding Date */}
-        <ScratchRevealSection />
+          {/* SECTION 3: Interactive Scroll-Reveal Wedding Date */}
+          <ScratchRevealSection />
 
-        {/* SECTION 4: Wedding Ceremony Details */}
-        <CeremonySection />
+          {/* SECTION 4: Wedding Ceremony Details */}
+          <CeremonySection />
 
-        {/* SECTION 5: Wedding Venue */}
-        <VenueSection />
+          {/* SECTION 5: Wedding Venue */}
+          <VenueSection />
 
-        {/* SECTION 6: Countdown Timer */}
-        <CountdownSection />
+          {/* SECTION 6: Countdown Timer */}
+          <CountdownSection />
 
-        {/* SECTION 7: Blessing and Wishes Form */}
-        <BlessingFormSection />
+          {/* SECTION 7: Blessing and Wishes Form */}
+          <BlessingFormSection />
 
-        {/* SECTION 8: Guest Blessings Display */}
-        <BlessingsWall />
+          {/* SECTION 8: Guest Blessings Display */}
+          <BlessingsWall />
 
-        {/* Shared Wedding Memory Book */}
-        <MemoryBookSection />
+          {/* Shared Wedding Memory Book */}
+          <MemoryBookSection />
 
-        {/* SECTION 9: Final Thank You Section */}
-        <ThankYouSection />
+          {/* SECTION 9: Final Thank You Section */}
+          <ThankYouSection />
+        </Suspense>
       </main>
 
       {/* Royal Footer */}

@@ -29,26 +29,22 @@ export const FloatingFloralPetals: React.FC = () => {
       'goldDust',
       'rose',
       'jasmine',
-      'goldDust',
-      'pinkPetal',
-      'floralSparkle',
-      'rose',
     ];
 
     return types.map((type, i) => ({
       id: i,
       type,
-      left: ((i * 17 + 4) % 92) + 4,
+      left: ((i * 17 + 5) % 90) + 5,
       size:
         type === 'goldDust'
-          ? 4 + (i % 3) * 2
+          ? 4 + (i % 2) * 2
           : type === 'floralSparkle'
-            ? 12 + (i % 2) * 4
-            : 14 + (i % 4) * 3,
-      duration: type === 'goldDust' ? 12 + (i % 4) * 2.5 : 15 + (i % 5) * 2.5,
-      delay: (i * 1.35) % 10,
-      swayDuration: 3.4 + (i % 3) * 1.1,
-      opacity: type === 'goldDust' ? 0.55 : 0.42 + (i % 3) * 0.12,
+            ? 12 + (i % 2) * 3
+            : 14 + (i % 3) * 3,
+      duration: type === 'goldDust' ? 13 + (i % 3) * 2.5 : 16 + (i % 4) * 2.5,
+      delay: (i * 1.45) % 9,
+      swayDuration: 3.6 + (i % 3) * 1.1,
+      opacity: type === 'goldDust' ? 0.55 : 0.45 + (i % 2) * 0.12,
       mobileVisible: i % 2 === 0,
     }));
   }, []);
@@ -62,7 +58,9 @@ export const FloatingFloralPetals: React.FC = () => {
       {particles.map((p) => (
         <div
           key={p.id}
-          className={`floral-particle absolute top-[-45px] ${p.mobileVisible ? 'block' : 'hidden sm:block'}`}
+          className={`floral-particle absolute top-[-45px] will-change-transform ${
+            p.mobileVisible ? 'block' : 'hidden sm:block'
+          }`}
           style={{
             left: `${p.left}%`,
             animation: `petalFall ${p.duration}s linear infinite`,
@@ -71,23 +69,17 @@ export const FloatingFloralPetals: React.FC = () => {
           }}
         >
           <div
-            className="floral-particle"
+            className="floral-particle will-change-transform"
             style={{
               animation: `petalSway ${p.swayDuration}s ease-in-out infinite alternate`,
             }}
           >
             {p.type === 'rose' && (
-              <svg
-                width={p.size}
-                height={p.size * 1.25}
-                viewBox="0 0 30 38"
-                fill="none"
-                style={{ filter: 'drop-shadow(0 2px 4px rgba(120, 31, 50, 0.2))' }}
-              >
+              <svg width={p.size} height={p.size * 1.25} viewBox="0 0 30 38" fill="none">
                 <defs>
                   <linearGradient id={`roseGrad-${p.id}`} x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stopColor="#C44D68" />
-                    <stop offset="50%" stopColor="#9E2A43" />
+                    <stop offset="55%" stopColor="#9E2A43" />
                     <stop offset="100%" stopColor="#781F32" />
                   </linearGradient>
                 </defs>
@@ -99,13 +91,7 @@ export const FloatingFloralPetals: React.FC = () => {
             )}
 
             {p.type === 'pinkPetal' && (
-              <svg
-                width={p.size}
-                height={p.size * 1.2}
-                viewBox="0 0 28 34"
-                fill="none"
-                style={{ filter: 'drop-shadow(0 2px 3px rgba(198, 120, 140, 0.18))' }}
-              >
+              <svg width={p.size} height={p.size * 1.2} viewBox="0 0 28 34" fill="none">
                 <defs>
                   <linearGradient id={`pinkGrad-${p.id}`} x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stopColor="#FCE1E6" />
@@ -120,13 +106,7 @@ export const FloatingFloralPetals: React.FC = () => {
             )}
 
             {p.type === 'jasmine' && (
-              <svg
-                width={p.size}
-                height={p.size}
-                viewBox="0 0 32 32"
-                fill="none"
-                style={{ filter: 'drop-shadow(0 1px 3px rgba(70, 53, 44, 0.14))' }}
-              >
+              <svg width={p.size} height={p.size} viewBox="0 0 32 32" fill="none">
                 <g transform="translate(16 16)">
                   {[0, 60, 120, 180, 240, 300].map((angle) => (
                     <ellipse
@@ -153,7 +133,6 @@ export const FloatingFloralPetals: React.FC = () => {
                   width: p.size,
                   height: p.size,
                   background: 'radial-gradient(circle, #FFFDF9 0%, #F3E5AB 50%, #C5A253 100%)',
-                  boxShadow: '0 0 8px rgba(197, 162, 83, 0.75)',
                 }}
               />
             )}

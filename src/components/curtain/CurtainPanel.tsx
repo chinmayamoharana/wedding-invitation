@@ -27,10 +27,10 @@ export const CurtainPanel: React.FC<CurtainPanelProps> = ({
         rotateY: rotateY || 0,
         transformOrigin: isLeft ? 'left center' : 'right center',
         boxShadow: isLeft
-          ? '25px 0 60px -5px rgba(0, 0, 0, 0.75), 12px 0 30px rgba(61, 16, 29, 0.5)'
-          : '-25px 0 60px -5px rgba(0, 0, 0, 0.75), -12px 0 30px rgba(61, 16, 29, 0.5)',
+          ? '12px 0 24px -4px rgba(0, 0, 0, 0.5)'
+          : '-12px 0 24px -4px rgba(0, 0, 0, 0.5)',
       }}
-      className={`absolute top-0 bottom-0 h-full w-[calc(50vw+4px)] z-20 pointer-events-auto select-none overflow-hidden ${
+      className={`absolute top-0 bottom-0 h-full w-[calc(50vw+4px)] z-20 pointer-events-auto select-none overflow-hidden will-change-transform ${
         isLeft ? 'left-0' : 'right-0'
       }`}
     >

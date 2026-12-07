@@ -27,7 +27,7 @@ export const WelcomeSection: React.FC = () => {
       {/* Background Mandala & Floating Golden Dust */}
       <FloatingGoldDust />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none">
-        <MandalaOrnament size={560} opacity={0.07} spinning={true} />
+        <MandalaOrnament size={560} opacity={0.07} spinning={false} />
       </div>
 
       {/* Hanging Garlands along the top */}
